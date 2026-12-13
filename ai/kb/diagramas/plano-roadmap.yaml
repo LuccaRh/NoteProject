@@ -1,7 +1,7 @@
 titulo: Roadmap do NoteProject
 tipo: blocos
 grade: [250, 130]
-destino: Plano do projeto/Figuras
+destino: "3 Plano/Figuras"
 nos:
   m0:  {tipo: bloco, pos: [0, 0], texto: "M0<br>esqueleto do servidor<br>(FastAPI, compose, Postgres)", cor: laranja}
   m1:  {tipo: bloco, pos: [1, 0], texto: "M1<br>notas no navegador<br>(API, build, pastas, views)", cor: amarelo}

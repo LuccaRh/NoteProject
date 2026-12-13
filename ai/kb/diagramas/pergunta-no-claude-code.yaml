@@ -1,7 +1,7 @@
 titulo: "Uma pergunta no Claude Code hoje: do terminal até os arquivos mudados"
 tipo: blocos
 grade: [300, 150]
-destino: IA no projeto/Figuras
+destino: "1 Como funciona/lonzo/Figuras"
 nos:
   te1:  {tipo: bloco, pos: [0, 0], texto: "1. mensagem<br>no terminal", cor: azul}
   cc0:  {tipo: bloco, pos: [2, 0], texto: "2. recebe a mensagem<br>(sessão aberta na pasta<br>do projeto)", cor: verde}

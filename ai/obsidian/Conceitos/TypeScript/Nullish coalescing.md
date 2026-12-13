@@ -32,6 +32,6 @@ O `||` é o `a or b` do Python. Para "usar o padrão só quando não veio nada",
 - `lista ?? []`: padrão comum para "se não tem, conta como vazio".
 
 > [!example] No NoteProject
-> A pasta raiz chega como `null` da API e vira a chave `'root'` do cache da lista ([[Como ler o front]]).
+> A pasta raiz chega como `null` da API e vira a chave `'root'` do cache da lista ([[Front — editor e UI]]).
 
 Docs: [MDN — Nullish coalescing operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing).

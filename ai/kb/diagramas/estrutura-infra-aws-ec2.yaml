@@ -1,7 +1,7 @@
 titulo: Plano — EC2 na AWS, serviços na mão dentro dela
 tipo: blocos
 grade: [200, 110]
-destino: Estrutura do projeto/Figuras
+destino: "1 Como funciona/Figuras"
 nos:
   dev:   {tipo: entrada, pos: [0, 1], texto: "dispositivos"}
   dns:   {tipo: bloco, pos: [1, 0], texto: "DNS<br>(Cloudflare, grátis)", cor: roxo}

@@ -34,6 +34,6 @@ A arrow function não tem `this` próprio: usa o do lugar onde foi escrita. Dent
 > - Esquecer o `return` quando há `{ }`: a função devolve `undefined`.
 
 > [!example] No NoteProject
-> Os cliques da lista de notas viram arrow functions passadas no `new Tree(...)` ([[Como ler o front]]).
+> Os cliques da lista de notas viram arrow functions passadas no `new Tree(...)` ([[Front — editor e UI]]).
 
 Docs: [MDN — Arrow function expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions).

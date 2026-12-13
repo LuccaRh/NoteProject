@@ -1,7 +1,7 @@
 titulo: "Login no navegador: entrar uma vez (em cima) e cada pedido depois (embaixo)"
 tipo: blocos
 grade: [440, 175]
-destino: Estrutura do projeto/Figuras
+destino: "1 Como funciona/nujabes/Figuras"
 nos:
   a1: {tipo: bloco, pos: [0, 0], texto: "<b>navegador</b><br>pop-up de login<br>(chimchar)", cor: azul}
   a2: {tipo: bloco, pos: [1, 0], texto: "<b>caddy</b><br>/api/auth vai direto,<br>sem checar sessão", cor: vermelho}

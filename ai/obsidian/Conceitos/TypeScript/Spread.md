@@ -33,6 +33,6 @@ O mesmo `...` faz o contrário quando está do lado de quem **recebe** (o rest):
 > - Esquecer o `...` ao passar uma lista para função de rest: o TS acusa o tipo errado (a lista inteira chega como um item).
 
 > [!example] No NoteProject
-> A lista de notas é redesenhada com `replaceChildren(...this.rows(null, 0))` ([[Como ler o front]]).
+> A lista de notas é redesenhada com `replaceChildren(...this.rows(null, 0))` ([[Front — editor e UI]]).
 
 Docs: [MDN — Spread syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax).

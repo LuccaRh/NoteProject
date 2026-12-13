@@ -1,5 +1,5 @@
 titulo: NoteProject hoje, no Docker Compose
-destino: "Resumo do projeto/Figuras"
+destino: "1 Como funciona/Figuras"
 tipo: blocos
 grade: [230, 120]
 nos:

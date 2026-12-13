@@ -1,7 +1,7 @@
 titulo: Caminho de um pedido até o sync, dentro da EC2
 tipo: blocos
 grade: [250, 110]
-destino: Estrutura do projeto/Figuras
+destino: "3 Plano/Figuras"
 nos:
   dev:   {tipo: entrada, pos: [0, 1], texto: "dispositivo<br>wss://notes.exemplo.com<br>/sync"}
   dns:   {tipo: bloco, pos: [0, 0], texto: "DNS<br>nome → IP da EC2", cor: roxo}

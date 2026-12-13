@@ -107,6 +107,6 @@ contexto (pasta do serviço) ─ .dockerignore tira .venv, caches ─▶ COPY . 
 > - Copiar a `.venv` do host para a imagem: libs compiladas para outra máquina.
 
 > [!example] No NoteProject
-> A imagem da [[API de notas]] segue esse padrão com uv e sobe com `fastapi run`.
+> A imagem da [[Serviço de notas]] segue esse padrão com uv e sobe com `fastapi run`.
 
 Docs: [Dockerfile reference](https://docs.docker.com/reference/dockerfile/), [Build cache](https://docs.docker.com/build/cache/), [uv — Docker](https://docs.astral.sh/uv/guides/integration/docker/).

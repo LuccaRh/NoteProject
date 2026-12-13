@@ -34,6 +34,6 @@ const tree = new Tree(list, {
 > [!warning] Erros comuns
 > - Chamar em vez de passar: `addEventListener('click', save())` roda `save` uma vez, na hora, e passa o resultado. O certo é `save` ou `() => save()`.
 > [!example] No NoteProject
-> A lista de notas avisa abrir, renomear e apagar por `Handlers`; o `main.ts` decide o que cada um faz ([[Como ler o front]]).
+> A lista de notas avisa abrir, renomear e apagar por `Handlers`; o `main.ts` decide o que cada um faz ([[Front — editor e UI]]).
 
 Docs: [MDN — Callback function](https://developer.mozilla.org/en-US/docs/Glossary/Callback_function).
