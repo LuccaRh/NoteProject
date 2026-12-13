@@ -48,8 +48,8 @@ Regra nova de resposta vai **lá**, com data; de página do Obsidian, em `Regras
 
 ## Tarefas, commits e branches
 
-Plano e regras completas no vault, pasta `Plano do projeto/` (`Roadmap`, `Tarefas no GitHub`,
-`Regras de git`). Aqui fica o que não pode falhar.
+Plano e regras completas no vault: `3 Plano/Roadmap`, `Workspace de IA/Tarefas no GitHub` e
+`Workspace de IA/Regras de git`. Aqui fica o que não pode falhar.
 
 - **Tarefa = issue no GitHub**, na milestone da etapa (M0–M4, Editor, AI in the app, Desktop, Mobile); label = lado (`backend`, `frontend`,
   `infrastructure`, `ai-workspace`); `infrastructure` o usuário escreve; `backend` (2026-11-02) e `frontend` (2026-10-29) a sessão escreve direto, menos as áreas `aprender` (`sync`, `auth`) e o "front-back" (área `cliente-api`: chamadas à API, comunicação com o servidor, proxy do Vite), que é do usuário. Próxima tarefa: `gh issue list -m "<milestone>"`.
@@ -85,7 +85,7 @@ Plano e regras completas no vault, pasta `Plano do projeto/` (`Roadmap`, `Tarefa
   sempre o último commit da branch, mesmo quando um lint do workspace avisa entre eles).
 - **Mensagem**: inglês, imperativo, maiúscula, sem ponto, ≤ 72, sem prefixo (`feat:`); nomeia o
   resultado, não o processo (nada de `wip`); **commit do app só com título**, corpo com o porquê só
-  nos commits com tag (2026-10-21); sem número de issue (vai no PR). Checklist no vault, `Plano do projeto/Regras de git`. O hook `commit-msg` (`ai/tools/commit_msg.py`) barra o resto na sessão do Claude; no commit do usuário, avisa e pergunta.
+  nos commits com tag (2026-10-21); sem número de issue (vai no PR). Checklist no vault, `Workspace de IA/Regras de git`. O hook `commit-msg` (`ai/tools/commit_msg.py`) barra o resto na sessão do Claude; no commit do usuário, avisa e pergunta.
 - **Tags** (2026-10-19): commit fora do app começa com a tag; o resto do título segue as regras.
   - `[docs] `: notas do vault (`ai/obsidian/`), fontes das figuras (`ai/kb/diagramas/`) e
     (2026-10-30) o `README.md`.
@@ -229,7 +229,7 @@ ai/                todo o resto do workspace de IA:
   build/           gerado (estado dos hooks, png de diagrama), fora do git
 ```
 
-## Estado (2026-11-19)
+## Estado (2026-12-12)
 
 - Mergeados até o PR #148 (2026-11-05); lista antiga até o PR #116: M0, #46, #62, #64, #65, #69, #16, #80, #82, #74, #73, #98, #100,
   #75 (PRs #103, #104), #76 (#105, #106), #56 (#110), #107 (#111), #108 (#112), #109 (#113),
@@ -262,7 +262,7 @@ ai/                todo o resto do workspace de IA:
 - Agente do chat (2026-11-05, #139): pilha `ichiro` → `chimchar` → `lonzo`
   `/complete-the-agent-behind-the-chat`, nos PRs (2026-11-05). `base_rules.md` em toda pergunta, pasta atual,
   caminho inteiro na escrita, lista de skills por código, histórico com ferramentas e cache.
-  lonzo 0.11.0, ichiro 0.18.0, chimchar 0.16.0. Vault `IA no projeto/Harness do lonzo`.
+  lonzo 0.11.0, ichiro 0.18.0, chimchar 0.16.0. Vault `1 Como funciona/Harness do lonzo`.
 - Árvore (2026-11-05, #143): branch `chimchar/clear-the-tree-selection-on-an-empty-click`, em cima da
   `lonzo/complete-the-agent-behind-the-chat`: clicar no vazio limpa a seleção (criar vai para a raiz). chimchar 0.17.0.
 - Atualizar depois da resposta (2026-11-05, #144): branch `chimchar/refresh-the-tree-and-the-open-note-after-a-chat-answer`, em cima da
@@ -283,16 +283,20 @@ ai/                todo o resto do workspace de IA:
 - Cores (2026-11-06, #169): branch `chimchar/color-the-interface-and-separate-the-ai-tools`: fundos e notas com as cores de antes (paleta de fundos e cor nas notas foram recusadas); na barra, botões em dois grupos, cada um na sua bandeja cinza (`.tool-group`); roxo só no lado da IA (`--accent`: abas de chat e skills, títulos do chat, nome da skill). chimchar 0.24.0.
 - Temas (2026-11-06, #172): branch `chimchar/add-selectable-interface-themes`: seletor Theme nas configurações (`settings/theme.ts`, `data-theme` no `<html>`, fica no `localStorage`), tema em `src/themes/` (`retro.css`), fontes por `@import` do Google Fonts no `style.css`. As configurações salvam sozinhas a cada mudança (só botão Close). chimchar 0.25.0. Tema F na branch `chimchar/add-the-grid-theme` (#173), em cima dela: `themes/grid.css`, cubo em `.cube-scene` no `index.html`, só neste tema. chimchar 0.26.0. Tema G na branch `chimchar/add-the-liquid-theme` (#174), em cima dela: `themes/liquid.css`, globo em `themes/globe.ts` (`<canvas>`, ligado por `runTheme()` no `settings/theme.ts`; 20 quadros/s, some abaixo de 1200px). chimchar 0.27.0. Tema A na branch `chimchar/add-the-panels-theme` (#175), em cima dela: `themes/panels.css`, só CSS. chimchar 0.28.0. Tema B na branch `chimchar/add-the-glass-theme` (#176), em cima dela: `themes/glass.css`, só CSS, manchas em `radial-gradient` e sem `backdrop-filter`. chimchar 0.29.0. Tema C na branch `chimchar/add-the-minimal-theme` (#177), em cima dela: `themes/minimal.css`, só CSS. chimchar 0.30.0. Tema D na branch `chimchar/add-the-nvim-theme` (#178), em cima dela: `themes/nvim.css`; `lineNumbers()` no `editor.ts`, margem escondida no `style.css` para os outros temas; `.topbar` vira a barra de estado. chimchar 0.31.0.
 - Modo de leitura (2026-11-06, #179): branch `chimchar/add-the-reading-mode`, em cima da `chimchar/add-the-nvim-theme`: botão `#reading` no pé da barra (`notes/reading.ts`, fica no `localStorage`, vale para todas as notas); `readOnly` + `editable` num `Compartment` do `editor.ts`, título `readOnly`; em leitura o `touches` devolve falso e as marcas nunca aparecem. chimchar 0.32.0.
-- Regras de cima (2026-11-08, #191): pilha `ichiro` → `lonzo` `/read-the-rules-of-every-workspace-above-the-conversation`, nos PRs: `GET /notes/{id}/above?path=a/b` (uma consulta recursiva, RLS dá o dono); o `lonzo` põe o `.workspace/CLAUDE.md` de cada pasta acima, da raiz para baixo, antes do workspace da pasta. ichiro 0.19.0, lonzo 0.16.0. Vault `Plano do projeto/Melhorias possíveis` (foto das regras, data fora do bloco das regras).
+- Regras de cima (2026-11-08, #191): pilha `ichiro` → `lonzo` `/read-the-rules-of-every-workspace-above-the-conversation`, nos PRs: `GET /notes/{id}/above?path=a/b` (uma consulta recursiva, RLS dá o dono); o `lonzo` põe o `.workspace/CLAUDE.md` de cada pasta acima, da raiz para baixo, antes do workspace da pasta. ichiro 0.19.0, lonzo 0.16.0. Vault `3 Plano/Melhorias possíveis` (foto das regras, data fora do bloco das regras).
 - Skills de cima e cabeçalho (2026-11-08, #192, #195): pilha `lonzo/read-the-skills-of-every-workspace-above-the-conversation` → `lonzo/take-the-summary-of-a-skill-from-a-description-in-its-header`, nos PRs (#201, #202). O `# Skills` da pergunta vai da raiz até a pasta; o menu `/` e a aba Skills mostram só as do workspace. Resumo = `description` do cabeçalho `---` (sem cabeçalho, a primeira linha); `create_note`/`edit_note` recusam skill sem `description`; cópia de publicada nasce com cabeçalho; `create_workspace` foi para módulo próprio. Falta: avisar no editor (skill salva pela pessoa sem cabeçalho). lonzo 0.18.0.
 - Contexto e `load_skill` (2026-11-08, #198, #196): pilha `lonzo/send-the-workspace-rules-in-the-messages-instead-of-the-system-prompt` → `lonzo/add-a-tool-that-loads-a-skill-by-name` → `chimchar/add-a-tool-that-loads-a-skill-by-name`, nos PRs (#203–#205), em cima da #192. Desenhos da IA e README atualizados. O `system` é só o `base_rules.md`; data, pasta, regras e skills vão num bloco `<context>` na primeira mensagem `user`, refeito a cada pergunta e não salvo. `load_skill(name)` acha pelo título (a mais perto vence); a lista perde os ids. lonzo 0.20.0, chimchar 0.33.0.
 - Mergeados até o PR #215 (2026-11-09, README com GIFs).
 - Criação de workspace (2026-11-19, #229, #230): pilha `lonzo/stream-the-workspace-creation` (`run_tools` com `stream=True`; lonzo 0.21.0) → `chimchar/list-every-folder-in-the-workspace-dialog` (o pop-up lista as pastas do `listTree()`, as com `.workspace` desabilitadas; chimchar 0.34.0), nos PRs.
-- Arquivos (2026-11-19, #206–#210, #44): a primeira pilha (seaweedfs → caddy → postgres → bbmetal → caddy → chimchar) foi desfeita para o Lucca refazer à mão; plano no vault `Plano do projeto/Plano do bbmetal`, branches no bundle `ai/build/bbmetal-stack.bundle`. Banco `bbmetal` e volume `noteproject_files` apagados do dev.
-- #117 (milestone Editor) no PR da branch `chimchar/render-markdown-in-the-editor`: live
+- Arquivos (2026-11-19, #206–#210, #44): a primeira pilha (seaweedfs → caddy → postgres → bbmetal → caddy → chimchar) foi desfeita para o Lucca refazer à mão; plano no vault `3 Plano/Plano do bbmetal`, branches no bundle `ai/build/bbmetal-stack.bundle`. Banco `bbmetal` e volume `noteproject_files` apagados do dev.
+- Vault (2026-12-12, #233): branch `workspace/reorganize-the-vault-around-a-start-page`, em cima
+  da `chimchar/list-every-folder-in-the-workspace-dialog`: entrada `00 Início`; pastas `1 Como
+  funciona` (uma subpasta por serviço, com `00 Mapa — <serviço>`), `2 Decisões`, `3 Plano`, `Conceitos`, `Workspace de IA` e `Arquivo` (retratos, com
+  Issues feitas e Prova). `Features.md` (fora do git) foi para `3 Plano/`.
+- #117 (milestone Editor, mergeada) na branch `chimchar/render-markdown-in-the-editor`: live
   preview no editor (`decorations/preview.ts`: títulos, tabela GFM, bloco de código com cor,
   marcas escondidas fora do cursor); chimchar 0.10.0. Callout `[!tipo]` fica para a #5.
-- IA (2026-10-31): vault `IA no projeto/Chat com o workspace` e `Caminho de uma pergunta`.
+- IA (2026-10-31): vault `1 Como funciona/Chat com o workspace` e `Caminho de uma pergunta`.
   Workspace = pasta com `.workspace/`, vários por pessoa.
 - Para depois: #6 (mover notas entre pastas, 2026-11-03), #31 (Ctrl+D), #5 (chips;
   `decorations/replace.ts` fora do git).
@@ -301,12 +305,14 @@ ai/                todo o resto do workspace de IA:
 
 ## O que fazer a seguir
 
-Plano: vault `Plano do projeto/Roadmap` (navegador → app desktop → celular) + issues/milestones no GitHub.
+Entrada do vault: `00 Início` (o que é, onde parou, "quero lembrar de… → página"). Plano: vault
+`3 Plano/Roadmap` (navegador → app desktop → celular) + issues/milestones no GitHub.
 
-1. Entrega de 2026-11-06 (vault `Plano do projeto/Entrega de 2026-11-06`): feita, menos a #6
-   (adiada) e a #79 (fechada). Live preview (#117) no PR, falta o merge.
-2. M2 login (#48) → M3 AWS (#18–#25, #47) → M4 edição ao vivo (#26, #27, #30).
-- v1 = ler notas no navegador com o servidor na AWS (vault `Plano do projeto/Objetivo do app`);
+1. M0, M2 e a entrega de 2026-11-06 feitos (live preview #117 mergeado); da M1 faltam #6 (mover
+   nota) e #7–#9 (campos e views). Pilha aberta: PRs #231, #232 e o vault (#233).
+2. M3 AWS (#18–#25, #47) → M4 edição ao vivo (#26, #27, #30). A `t4g.small` grátis vai só até
+   31/12/2026 (vault `2 Decisões/Custo zero — créditos e free tier`).
+- v1 = ler notas no navegador com o servidor na AWS (vault `3 Plano/Objetivo do app`);
   o chat não vai para a AWS antes do login.
 - Depois da entrega (IA): #32 âncora, scripts em sandbox, #34 MCP, #35 worker, resto da #42, #36.
 - Depois do navegador: Desktop app (#14, #15, #28, #29), depois Mobile app; sem data.

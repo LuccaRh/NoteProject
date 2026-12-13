@@ -29,7 +29,7 @@ Mensagens do usuário nesta sessão:
    | 1 | Por que a URL do banco usa o nome do serviço, não o IP | parcial | `Conceitos/Docker/Rede de containers.md:8` | mesma página |
 
    - "Conceito / pergunta" em palavras do usuário, uma linha.
-   - "Página sugerida": página existente de `Conceitos/` ou `Estrutura do projeto/` quando cabe nela;
+   - "Página sugerida": página existente de `Conceitos/`, `1 Como funciona/`, `2 Decisões/` ou `3 Plano/` quando cabe nela;
      página nova só se o assunto não cabe em nenhuma.
 5. Rodapé: `Já no vault: <itens com status tem>` e `Busquei: <termos>` (para ele ver se faltou
    sinônimo).

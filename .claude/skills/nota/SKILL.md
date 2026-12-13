@@ -14,7 +14,10 @@ argument-hint: "<tema ou pasta>"
    e citar com data. Sem fonte → *(geral)* no trecho.
 3. **Uma pergunta** se o pedido deixa aberto o recorte (pasta inteira ou uma página; para quem).
    Pedido claro → siga.
-4. **Escreva** em `ai/obsidian/<Pasta>/`: `00 Mapa — <pasta>.md` com a tabela Página | Ideia, e uma
+4. **Escreva** em `ai/obsidian/<Pasta>/` (o que existe no código → `1 Como funciona/<serviço>/`, com o
+   `00 Mapa — <serviço>` da pasta; o que vale para todos, na raiz dela; escolha com
+   opções → `2 Decisões/`; o que vem → `3 Plano/`; conceito → `Conceitos/`; retrato que não se
+   atualiza → `Arquivo/`; assunto novo ganha linha no `00 Início`): `00 Mapa — <pasta>.md` com a tabela Página | Ideia, e uma
    ideia por página. Fluxo, camadas, sequência → **desenho**: `/diagrama` com `destino:` na pasta
    `Figuras/` dela e `![[nome.drawio.svg]]` na página, com legenda de uma linha. Mermaid só para
    o que é pequeno demais para valer um desenho.

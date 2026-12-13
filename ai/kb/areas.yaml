@@ -15,7 +15,7 @@ editor:
   lado: front
   codigo: [apps/chimchar/src/editor.ts, apps/chimchar/src/decorations/]
   libs: [codemirror-view]
-  notas: ["Conceitos/Editor/CodeMirror.md", "Estrutura do projeto/Marcador no texto, conteúdo fora.md"]
+  notas: ["Conceitos/Editor/CodeMirror.md", "2 Decisões/Marcador no texto, conteúdo fora.md"]
 
 ui:
   nome: Moldura da interface (sidebar, palette, abas)
@@ -31,7 +31,7 @@ cliente-api:
 dados:
   nome: Modelo de dados (Postgres, pastas, campos, views)
   lado: back
-  notas: ["Conceitos/Banco de dados/Postgres.md", "Estrutura do projeto/Pastas, campos e views.md"]
+  notas: ["Conceitos/Banco de dados/Postgres.md", "3 Plano/Pastas, campos e views.md"]
   futuro: true
 
 sync:
@@ -43,13 +43,13 @@ sync:
 
 servidor:
   nome: Servidor (FastAPI + Postgres; WebSocket e blobs depois)
-  notas: ["Conceitos/Python/FastAPI.md", "Conceitos/Python/Package Python.md", "Estrutura do projeto/API de notas.md", "Conceitos/Banco de dados/Postgres.md", "Conceitos/AWS/S3.md", "Conceitos/Sync/Redis pub-sub.md"]
+  notas: ["Conceitos/Python/FastAPI.md", "Conceitos/Python/Package Python.md", "1 Como funciona/ichiro/00 Mapa — ichiro.md", "1 Como funciona/ichiro/Serviço de notas.md", "Conceitos/Banco de dados/Postgres.md", "Conceitos/AWS/S3.md", "Conceitos/Sync/Redis pub-sub.md"]
   lado: back
   futuro: true
 
 auth:
   nome: Autenticação (cookie de sessão no navegador, TLS)
-  notas: ["Conceitos/Auth/Token por dispositivo.md", "Conceitos/Rede/TLS.md"]
+  notas: ["1 Como funciona/nujabes/00 Mapa — nujabes.md", "Conceitos/Auth/Token por dispositivo.md", "Conceitos/Rede/TLS.md"]
   lado: back
   aprender: true
   futuro: true
@@ -66,7 +66,7 @@ ia:
   lado: back
   codigo: [apps/lonzo/src/lonzo/routers/, apps/lonzo/src/lonzo/core/, apps/lonzo/src/lonzo/clients/, apps/lonzo/src/lonzo/schemas/, apps/lonzo/src/lonzo/create_workspace.md, apps/lonzo/src/lonzo/base_rules.md]
   libs: [anthropic, httpx2]
-  notas: ["IA no projeto/00 Mapa — IA no projeto.md", "IA no projeto/Ordem de implementação.md", "IA no projeto/Caminho de uma pergunta.md", "IA no projeto/Harness do lonzo.md", "IA no projeto/Workspace no app.md", "IA no projeto/Sem Claude Code — provedores.md", "Conceitos/IA/MCP.md"]
+  notas: ["1 Como funciona/lonzo/00 Mapa — lonzo.md", "1 Como funciona/lonzo/Chat com IA.md", "1 Como funciona/lonzo/Ferramentas e contexto da IA.md", "1 Como funciona/lonzo/Caminho de uma pergunta.md", "1 Como funciona/lonzo/Harness do lonzo.md", "1 Como funciona/lonzo/Workspace no app.md", "3 Plano/Ideias de IA/Sem Claude Code — provedores.md", "Conceitos/IA/MCP.md"]
 
 workspace:
   nome: Este workspace de IA (CLAUDE.md, skills, tools)
