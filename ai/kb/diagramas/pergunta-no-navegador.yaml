@@ -1,7 +1,7 @@
 titulo: "Uma pergunta no navegador: do chat até as notas mudadas"
 tipo: blocos
 grade: [300, 150]
-destino: IA no projeto/Figuras
+destino: "1 Como funciona/lonzo/Figuras"
 nos:
   nav1: {tipo: bloco, pos: [0, 0], texto: "1. pergunta no chat<br>POST /api/chat<br>{workspace, conversa, pergunta}", cor: azul}
   as0:  {tipo: bloco, pos: [2, 0], texto: "2. recebe a pergunta<br>(o Caddy encaminhou)", cor: verde}

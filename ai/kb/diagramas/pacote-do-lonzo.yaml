@@ -1,7 +1,7 @@
 titulo: "O pacote de uma pergunta no lonzo, do mais fixo ao mais variável"
 tipo: blocos
 grade: [420, 95]
-destino: IA no projeto/Figuras
+destino: "1 Como funciona/lonzo/Figuras"
 nos:
   tools: {tipo: bloco, pos: [0, 0], texto: "<b>tools</b><br>as ferramentas de nota + load_skill", cor: verde}
   base:  {tipo: bloco, pos: [0, 1], texto: "<b>system</b> (base_rules.md)<br>igual para todo mundo", cor: verde}

@@ -49,6 +49,6 @@ O Alembic é um cliente do [[Postgres]] como outro qualquer: conecta por uma URL
 > - Rodar o Alembic fora da rede do compose: o nome do serviço não resolve ali.
 
 > [!example] No NoteProject
-> A migration cria `users` e `notes` no servidor ([[API de notas]]).
+> A migration cria `users` e `notes` no servidor ([[Serviço de notas]]).
 
 Doc: [Alembic — tutorial](https://alembic.sqlalchemy.org/en/latest/tutorial.html).

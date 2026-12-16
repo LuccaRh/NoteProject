@@ -32,6 +32,6 @@ Todo arquivo é uma sequência de bytes. O que separa foto, programa e texto é 
 - Para [[Executar um arquivo no Linux|executar um arquivo]], o Linux não usa a extensão: ele exige o formato ELF (ou um script com `#!`) e a permissão `x`.
 
 > [!example] No NoteProject
-> A nota fica como texto na coluna `body` da [[API de notas]] e o editor só a decora ([[Front — editor e UI]]).
+> A nota fica como texto na coluna `body` da [[Serviço de notas]] e o editor só a decora ([[Front — editor e UI]]).
 
 Doc: [CommonMark](https://commonmark.org/help/).

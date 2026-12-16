@@ -38,6 +38,6 @@ Essas funções são do navegador, não do JavaScript nem do TypeScript: no Pyth
 > - Procurar o elemento antes de ele existir: um `<script>` no `<head>` sem `type="module"` roda antes do `<body>`, e o `getElementById` volta `null`.
 
 > [!example] No NoteProject
-> A lista de notas é um `<ul>` que o front esvazia e preenche de novo com `replaceChildren` a cada mudança ([[Como ler o front]]).
+> A lista de notas é um `<ul>` que o front esvazia e preenche de novo com `replaceChildren` a cada mudança ([[Front — editor e UI]]).
 
 Docs: [MDN — Introduction to the DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction).

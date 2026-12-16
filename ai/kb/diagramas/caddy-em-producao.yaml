@@ -1,7 +1,7 @@
 titulo: "Plano (M3): o mesmo caminho em produção, na AWS"
 tipo: blocos
 grade: [330, 160]
-destino: Plano do projeto/Issues feitas/Figuras
+destino: "Arquivo/Issues feitas/Figuras"
 nos:
   nav:   {tipo: bloco, pos: [0, 0], texto: "navegador (qualquer lugar)<br>https://notes.&lt;domínio&gt;", cor: azul}
   dns:   {tipo: bloco, pos: [0, 2], texto: "DNS público<br>notes.&lt;domínio&gt; → IP da EC2", cor: roxo}

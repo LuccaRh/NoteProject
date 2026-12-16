@@ -1,7 +1,7 @@
 titulo: "O mesmo laço, dois harnesses: lonzo e Claude Code"
 tipo: blocos
 grade: [235, 125]
-destino: IA no projeto/Figuras
+destino: "1 Como funciona/lonzo/Figuras"
 nos:
   l_in:   {tipo: bloco, pos: [1, 0], texto: "<b>chimchar</b><br>POST /api/chat (SSE)", cor: azul}
   l_pac:  {tipo: bloco, pos: [1, 1], texto: "<b>monta o pacote</b><br>system: base_rules.md;<br>&lt;context&gt;: data, pasta,<br>.workspace de cima, skills", cor: verde}

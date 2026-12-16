@@ -76,7 +76,7 @@ O `uv_build` monta o caminho com duas chaves de `[tool.uv.build-backend]`; sem a
 > - Esperar que o `__init__.py` faça a pasta ser achada: ele marca o que tem dentro; quem faz achar é a pasta **mãe** estar na lista.
 
 > [!example] Uso
-> A escolha entre plana e `src/` da API de notas está em [[API de notas]].
+> Os serviços do projeto usam `src/` ([[Criar um serviço Python]]).
 
 ## Fontes
 

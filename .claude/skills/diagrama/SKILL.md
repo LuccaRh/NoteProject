@@ -23,7 +23,7 @@ O **YAML é a fonte da verdade**; o `.drawio` é a vista (editar o .drawio não 
 titulo: Três camadas
 tipo: blocos
 grade: [180, 110]            # px por coluna / por linha
-destino: Estrutura do projeto/Figuras   # opcional: pasta em ai/obsidian/ que recebe o .drawio.svg
+destino: 1 Como funciona/Figuras   # opcional: pasta em ai/obsidian/ que recebe o .drawio.svg
 nos:
   gui:  {tipo: bloco, pos: [0, 0], texto: "GUI<br>(CodeMirror)", cor: azul}
   d:    {tipo: bloco, pos: [1, 0], texto: "notesd", cor: verde}

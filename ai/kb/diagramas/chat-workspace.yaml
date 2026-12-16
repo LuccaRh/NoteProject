@@ -1,7 +1,7 @@
 titulo: Uma pergunta no chat com o workspace
 tipo: blocos
 grade: [200, 130]
-destino: IA no projeto/Figuras
+destino: "1 Como funciona/lonzo/Figuras"
 nos:
   cli:   {tipo: bloco, pos: [0, 0], texto: "Navegador<br>ou app", cor: azul}
   caddy: {tipo: bloco, pos: [1, 0], texto: "Caddy", cor: roxo}

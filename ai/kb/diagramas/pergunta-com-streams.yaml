@@ -1,7 +1,7 @@
 titulo: "Uma pergunta por dentro: turnos, blocos, eventos e ferramentas"
 tipo: blocos
 grade: [370, 105]
-destino: IA no projeto/Figuras
+destino: "1 Como funciona/lonzo/Figuras"
 nos:
   cnav: {tipo: bloco, pos: [0, -1], texto: "<b>Navegador</b> (chimchar)", cor: azul}
   clon: {tipo: bloco, pos: [1, -1], texto: "<b>lonzo</b> (events + tool_runner)", cor: verde}

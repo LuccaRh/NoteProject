@@ -41,6 +41,6 @@ listNotes(null).then(notes => render(notes))
 > - `await` fora de função `async`: erro de sintaxe (salvo no topo de um módulo).
 
 > [!example] No NoteProject
-> Abrir o app chama `void tree.load(null).then(...)`, que apaga o "Loading" quando a lista chega ([[Como ler o front]]).
+> Abrir o app chama `void tree.load(null).then(...)`, que apaga o "Loading" quando a lista chega ([[Front — editor e UI]]).
 
 Docs: [MDN — Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises).

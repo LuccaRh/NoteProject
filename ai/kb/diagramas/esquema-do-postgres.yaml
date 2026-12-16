@@ -2,7 +2,7 @@ titulo: "Postgres do NoteProject: um container, três bancos, dez tabelas"
 tipo: blocos
 grade: [100, 10]
 escuro: true
-destino: Estrutura do projeto/Figuras
+destino: "1 Como funciona/postgres/Figuras"
 nos:
   # banco ichiro (verde)
   notes:

@@ -1,7 +1,7 @@
 titulo: AWS gerenciada — o que empresas maiores usam
 tipo: blocos
 grade: [190, 100]
-destino: Estrutura do projeto/Figuras
+destino: "2 Decisões/Figuras"
 nos:
   dev:   {tipo: entrada, pos: [0, 1], texto: "dispositivos"}
   r53:   {tipo: bloco, pos: [1, 0], texto: "Route 53<br>(DNS)", cor: roxo}

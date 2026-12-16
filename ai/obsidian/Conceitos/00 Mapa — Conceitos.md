@@ -3,7 +3,7 @@ tags: [noteproject, conceito]
 ---
 # Conceitos — mapa
 
-Os conceitos que o projeto usa, uma página cada: como funcionam, em geral. Cada seção abaixo é uma pasta de `Conceitos/`. Como o NoteProject usa cada um mora em [[00 Mapa — Estrutura do projeto|Estrutura do projeto]]; perguntas para se testar, em [[00 Mapa — Prova do projeto|Prova do projeto]].
+Os conceitos que o projeto usa, uma página cada: como funcionam, em geral. Cada seção abaixo é uma pasta de `Conceitos/`. Como o NoteProject usa cada um mora em [[00 Mapa — Como funciona|Como funciona]]; a entrada do vault é o [[00 Início]].
 
 ## Sync
 

@@ -1,7 +1,7 @@
 titulo: Back — daemon local e servidor de sync
 tipo: blocos
 grade: [240, 100]
-destino: Estrutura do projeto/Figuras
+destino: "3 Plano/Figuras"
 nos:
   app:   {tipo: bloco, pos: [0, 0], texto: "app.py<br>(rotas FastAPI)", cor: verde}
   repo:  {tipo: bloco, pos: [0, 1], texto: "repo.py<br>(título, FTS)", cor: verde}

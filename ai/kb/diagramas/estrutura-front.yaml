@@ -1,7 +1,7 @@
 titulo: Front — módulos
 tipo: blocos
 grade: [190, 100]
-destino: Estrutura do projeto/Figuras
+destino: "Arquivo/Figuras"
 nos:
   main:  {tipo: bloco, pos: [0, 0], texto: "main.ts", cor: azul}
   ed:    {tipo: bloco, pos: [1, 0], texto: "editor.ts<br>(CodeMirror 6)", cor: azul}

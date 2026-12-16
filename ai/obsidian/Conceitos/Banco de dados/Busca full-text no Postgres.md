@@ -67,6 +67,6 @@ Num vault real de 138 notas em [[Markdown]] (388 kB de texto, 4.989 palavras dif
 O Postgres também ordena por relevância (`ts_rank`, com peso maior para o título) e devolve o trecho em volta da palavra (`ts_headline`). Uma busca que só lista as notas para alguém escolher não precisa dos dois: a ordem por título basta, e o trecho só aumenta a resposta.
 
 > [!example] No NoteProject
-> O `GET /notes/search` do `ichiro` usa o índice sobre a expressão ([[API de notas]]).
+> O `GET /notes/search` do `ichiro` usa o índice sobre a expressão ([[Serviço de notas]]).
 
 Doc: [Full Text Search](https://www.postgresql.org/docs/current/textsearch.html), [Indexes on Expressions](https://www.postgresql.org/docs/current/indexes-expressional.html).

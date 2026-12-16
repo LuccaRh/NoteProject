@@ -1,7 +1,7 @@
 titulo: Caminho de um pedido de IA, do gatilho à proposta aceita
 tipo: blocos
 grade: [210, 110]
-destino: IA no projeto/Figuras
+destino: "1 Como funciona/lonzo/Figuras"
 nos:
   gat:   {tipo: entrada, pos: [0, 1], texto: "gatilho<br>botão · skill<br>hook · agenda"}
   fila:  {tipo: banco, pos: [1, 1], texto: "fila de jobs<br>sincroniza<br>precisa: [...]", cor: amarelo}

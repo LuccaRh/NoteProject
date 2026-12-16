@@ -1,7 +1,7 @@
 titulo: "Bancos do projeto: um Postgres, dois bancos, cada serviço no seu"
 tipo: blocos
 grade: [300, 170]
-destino: Estrutura do projeto/Figuras
+destino: "1 Como funciona/lonzo/Figuras"
 nos:
   front:  {tipo: bloco, pos: [0, 0.6], texto: "chimchar<br>(navegador)", cor: azul}
   caddy:  {tipo: bloco, pos: [1, 0.6], texto: "Caddy<br>/api/notes → ichiro<br>/api/chat → lonzo", cor: roxo}

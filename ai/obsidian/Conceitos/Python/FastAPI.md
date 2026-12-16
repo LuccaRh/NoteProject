@@ -95,7 +95,7 @@ Depois de achar o valor, a **type hint** converte e valida. Na URL tudo é texto
 Fonte: FastAPI 0.150.0, `fastapi/utils.py` (`get_path_param_names`) e `fastapi/dependencies/utils.py` (`get_dependant`, `analyze_param`).
 
 > [!example] Uso
-> As rotas de notas usam as quatro regras numa função só, como em `update_note(conn, note_id, patch)`: [[API de notas#Pastas dentro de `src/notes`|API de notas]].
+> As rotas de notas usam as quatro regras numa função só, como em `update_note(conn, note_id, patch)`: [[Serviço de notas]].
 
 ## Corpo com Pydantic
 
@@ -215,6 +215,6 @@ FastAPI virou escolha comum para APIs novas em Python e para serviços que serve
 > - Mudar a assinatura da função muda a API: renomear um parâmetro renomeia o campo da query.
 
 > [!example] No NoteProject
-> As APIs do servidor (`ichiro`, `auth`) são apps FastAPI, uma por container ([[API de notas]]).
+> As APIs do servidor (`ichiro`, `auth`) são apps FastAPI, uma por container ([[Serviço de notas]]).
 
 Docs: [FastAPI — First Steps](https://fastapi.tiangolo.com/tutorial/first-steps/), [FastAPI CLI](https://fastapi.tiangolo.com/fastapi-cli/), [Bigger Applications](https://fastapi.tiangolo.com/tutorial/bigger-applications/), [Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/), [Testing](https://fastapi.tiangolo.com/tutorial/testing/), [Concurrency and async/await](https://fastapi.tiangolo.com/async/), [Lifespan Events](https://fastapi.tiangolo.com/advanced/events/), [Release Notes](https://fastapi.tiangolo.com/release-notes/), [ASGI spec](https://asgi.readthedocs.io/), [PEP 333 (WSGI)](https://peps.python.org/pep-0333/).

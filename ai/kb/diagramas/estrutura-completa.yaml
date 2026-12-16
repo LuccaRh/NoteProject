@@ -1,7 +1,7 @@
 titulo: NoteProject no final — front, back e infra
 tipo: blocos
 grade: [200, 110]
-destino: Estrutura do projeto/Figuras
+destino: "2 Decisões/Figuras"
 nos:
   # clientes: navegador (M0–M4), app desktop, celular; hoje só o editor web ✅
   mcp:   {tipo: bloco, pos: [0, 0], texto: "Claude Code<br>(cliente MCP)", cor: azul}

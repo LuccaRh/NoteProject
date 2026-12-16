@@ -1,7 +1,7 @@
 """GIF do caminho de uma resposta do POST /chat dentro do `answer` (lonzo).
 
 Uso: uv run --with pillow python ai/kb/diagramas/stream-do-answer.py [saida.gif]
-Sem argumento, grava em ai/obsidian/IA no projeto/Figuras/stream-do-answer.gif.
+Sem argumento, grava em ai/obsidian/1 Como funciona/lonzo/Figuras/stream-do-answer.gif.
 """
 
 import sys
@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = Path(__file__).resolve().parents[3]
-SAIDA = RAIZ / "ai/obsidian/IA no projeto/Figuras/stream-do-answer.gif"
+SAIDA = RAIZ / "ai/obsidian/1 Como funciona/lonzo/Figuras/stream-do-answer.gif"
 
 W, H = 1280, 760
 MONO = "/usr/share/fonts/TTF/JetBrainsMonoNerdFontMono-Regular.ttf"
