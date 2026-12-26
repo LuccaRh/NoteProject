@@ -87,11 +87,10 @@ Plano e regras completas no vault: `3 Plano/Roadmap`, `Workspace de IA/Tarefas n
   resultado, não o processo (nada de `wip`); **commit do app só com título**, corpo com o porquê só
   nos commits com tag (2026-10-21); sem número de issue (vai no PR). Checklist no vault, `Workspace de IA/Regras de git`. O hook `commit-msg` (`ai/tools/commit_msg.py`) barra o resto na sessão do Claude; no commit do usuário, avisa e pergunta.
 - **Tags** (2026-10-19): commit fora do app começa com a tag; o resto do título segue as regras.
-  - `[docs] `: notas do vault (`ai/obsidian/`), fontes das figuras (`ai/kb/diagramas/`) e
-    (2026-10-30) o `README.md`.
-    **Um por branch** (as notas mexidas nela). (2026-11-06) A `master` só recebe PR (ruleset
-    `Master Rules`): nota fora de tarefa vai numa branch `workspace/` com PR próprio. Título
-    `[docs] Add|Update <assuntos>`.
+  - `[docs] `: só o `README.md` e as imagens dele (`docs/`), um por branch. Título
+    `[docs] Add|Update <assuntos>`. (2026-12-26) O vault (`ai/obsidian/`) e os desenhos
+    (`ai/kb/diagramas/`) ficam **fora do git** (`.gitignore`), só na máquina: nunca `git add -f`.
+    (2026-11-06) A `master` só recebe PR (ruleset `Master Rules`).
   - `[ai-workspace] `: `CLAUDE.md`, `.claude/`, o resto de `ai/`, CI do workspace. Regras normais.
   - Sem tag: código do app, Makefile, CI do app.
 - **Claude só nos commits com tag**: `[docs]` e `[ai-workspace]` levam `Co-Authored-By: Claude`.
@@ -223,8 +222,8 @@ CLAUDE.md          este arquivo (o Claude Code só o acha na raiz)
 ai/                todo o resto do workspace de IA:
   np               CLI (-> tools/np.py)
   kb/areas.yaml    vocabulário de áreas          kb/escopos/  um escopo por branch
-  kb/libs/         cards de API das libs         kb/diagramas/ YAML dos desenhos (+ .drawio)
-  obsidian/        cópia do vault "Note Project/" (sincronizada; .sync.json) + obsidian.yaml
+  kb/libs/         cards de API das libs         kb/diagramas/ YAML dos desenhos (fora do git)
+  obsidian/        cópia do vault "Note Project/" (sincronizada; fora do git) + obsidian.yaml
   tools/           np, obsidian_sync, hooks_contexto, diagrama, commit_msg, estilo (+ test_*)
   build/           gerado (estado dos hooks, png de diagrama), fora do git
 ```
