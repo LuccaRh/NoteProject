@@ -1,21 +1,19 @@
 # Vocabulário fechado de áreas do projeto (como o kb/temas.yaml das matérias).
-# Toda tarefa, escopo de branch, nota e dúvida cai numa área. `./np contexto <área>` lista só
-# o que ler para ela: código (com nº de linhas), notas do Obsidian, cards de lib e os commits
+# Toda tarefa e escopo de branch cai numa área. `./np contexto <área>` lista só
+# o que ler para ela: código (com nº de linhas), cards de lib e os commits
 # recentes. Nada fora daqui entra no contexto sem motivo.
 #
 #   lado:     front | back | infra | workspace
 #   codigo:   arquivos/pastas do repo (o lint confere que existem)
-#   notas:    páginas em obsidian/ (cópia do vault Note Project/); o lint confere
 #   libs:     cards em kb/libs/<nome>.md
 #   aprender: true = área que o usuário quer aprender fazendo (regra "Aprender fazendo" do CLAUDE.md)
-#   futuro:   true = ainda não existe código; a área já tem nome para escopo e nota
+#   futuro:   true = ainda não existe código; a área já tem nome para escopo
 
 editor:
   nome: Editor CodeMirror e decorações
   lado: front
   codigo: [apps/chimchar/src/editor.ts, apps/chimchar/src/decorations/]
   libs: [codemirror-view]
-  notas: ["Conceitos/Editor/CodeMirror.md", "2 Decisões/Marcador no texto, conteúdo fora.md"]
 
 ui:
   nome: Moldura da interface (sidebar, palette, abas)
@@ -31,32 +29,27 @@ cliente-api:
 dados:
   nome: Modelo de dados (Postgres, pastas, campos, views)
   lado: back
-  notas: ["Conceitos/Banco de dados/Postgres.md", "3 Plano/Pastas, campos e views.md"]
   futuro: true
 
 sync:
   nome: Sync local-first (Yjs no cliente, CRDT no servidor, version incremental)
-  notas: ["Conceitos/Sync/Local-first.md", "Conceitos/Sync/CRDT.md", "Conceitos/Sync/Yjs.md", "Conceitos/Sync/WebSocket.md", "Conceitos/Sync/Sync por versão.md"]
   lado: back
   aprender: true
   futuro: true
 
 servidor:
   nome: Servidor (FastAPI + Postgres; WebSocket e blobs depois)
-  notas: ["Conceitos/Python/FastAPI.md", "Conceitos/Python/Package Python.md", "1 Como funciona/ichiro/00 Mapa — ichiro.md", "1 Como funciona/ichiro/Serviço de notas.md", "Conceitos/Banco de dados/Postgres.md", "Conceitos/AWS/S3.md", "Conceitos/Sync/Redis pub-sub.md"]
   lado: back
   futuro: true
 
 auth:
   nome: Autenticação (cookie de sessão no navegador, TLS)
-  notas: ["1 Como funciona/nujabes/00 Mapa — nujabes.md", "Conceitos/Auth/Token por dispositivo.md", "Conceitos/Rede/TLS.md"]
   lado: back
   aprender: true
   futuro: true
 
 infra:
   nome: Containers, CI, deploy, proxy/TLS, backup, monitoramento
-  notas: ["Conceitos/00 Mapa — Conceitos.md", "Conceitos/Docker/Docker Compose.md", "Conceitos/Rede/Reverse proxy.md", "Conceitos/Deploy/CI.md"]
   lado: infra
   codigo: [docker-compose-dev.yml, Makefile, .github/workflows/, apps/chimchar/Dockerfile.dev]
   aprender: true
@@ -66,10 +59,8 @@ ia:
   lado: back
   codigo: [apps/lonzo/src/lonzo/routers/, apps/lonzo/src/lonzo/core/, apps/lonzo/src/lonzo/clients/, apps/lonzo/src/lonzo/schemas/, apps/lonzo/src/lonzo/create_workspace.md, apps/lonzo/src/lonzo/base_rules.md]
   libs: [anthropic, httpx2]
-  notas: ["1 Como funciona/lonzo/00 Mapa — lonzo.md", "1 Como funciona/lonzo/Chat com IA.md", "1 Como funciona/lonzo/Ferramentas e contexto da IA.md", "1 Como funciona/lonzo/Caminho de uma pergunta.md", "1 Como funciona/lonzo/Harness do lonzo.md", "1 Como funciona/lonzo/Workspace no app.md", "3 Plano/Ideias de IA/Sem Claude Code — provedores.md", "Conceitos/IA/MCP.md"]
 
 workspace:
   nome: Este workspace de IA (CLAUDE.md, skills, tools)
   lado: workspace
   codigo: [CLAUDE.md, .claude/, ai/]
-  notas: ["Workspace de IA/Como usar.md"]

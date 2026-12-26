@@ -1,22 +1,19 @@
 # NoteProject — workspace de IA
 
-App de notas **local-first** com sync ao vivo. Fonte única do projeto: o vault (`ai/obsidian/`).
+App de notas **local-first** com sync ao vivo. As notas do projeto ficam fora do repo, no
+vault do Obsidian (`~/Documents/Obsidian Vault/Note Project/`).
 Projeto pessoal para **usar** e **aprender** engenharia de sistemas: sync, servidor, auth e infra.
 Modelo: o workspace `~/Documents/Disciplinas` (mesmas ideias, adaptadas a repo de código).
 
 ## Como o usuário quer as respostas
 
-Regras de resposta moram no vault (o usuário lê e edita no Obsidian): `Note Project/Workspace de IA/
-Regras de resposta` (cópia `ai/obsidian/`, link `.claude/regras-resposta.md`, importada abaixo).
-Regra nova de resposta vai **lá**, com data; de página do Obsidian, em `Regras de página`
-(= `.claude/skills/nota/regras.md`).
-
-@.claude/regras-resposta.md
+As regras de resposta moram no vault e entram pelo `CLAUDE.local.md`, que fica fora do git com as
+ferramentas de notas.
 
 ## Princípios
 
 1. **Fonte → card → resposta.** Fonte do estado atual = o **código** (e `make check`); do
-   porquê = as notas em `ai/obsidian/`, única fonte do projeto; da API de uma lib = o **código instalado**
+   porquê = as notas do vault, fora do repo; da API de uma lib = o **código instalado**
    (`apps/chimchar/node_modules/…/*.d.ts`, `apps/<api>/.venv/lib/python3*/site-packages/…`), nunca a
    memória. O que se descobre de uma lib vira card em `ai/kb/libs/<lib>.md` (versão + linha do
    d.ts); o lint avisa quando a versão instalada muda. Sem fonte → diga e pergunte.
@@ -85,11 +82,11 @@ Plano e regras completas no vault: `3 Plano/Roadmap`, `Workspace de IA/Tarefas n
   sempre o último commit da branch, mesmo quando um lint do workspace avisa entre eles).
 - **Mensagem**: inglês, imperativo, maiúscula, sem ponto, ≤ 72, sem prefixo (`feat:`); nomeia o
   resultado, não o processo (nada de `wip`); **commit do app só com título**, corpo com o porquê só
-  nos commits com tag (2026-10-21); sem número de issue (vai no PR). Checklist no vault, `Workspace de IA/Regras de git`. O hook `commit-msg` (`ai/tools/commit_msg.py`) barra o resto na sessão do Claude; no commit do usuário, avisa e pergunta.
+  nos commits com tag (2026-10-21); sem número de issue (vai no PR). O hook `commit-msg` (`ai/tools/commit_msg.py`) barra o resto na sessão do Claude; no commit do usuário, avisa e pergunta.
 - **Tags** (2026-10-19): commit fora do app começa com a tag; o resto do título segue as regras.
   - `[docs] `: só o `README.md` e as imagens dele (`docs/`), um por branch. Título
-    `[docs] Add|Update <assuntos>`. (2026-12-26) O vault (`ai/obsidian/`) e os desenhos
-    (`ai/kb/diagramas/`) ficam **fora do git** (`.gitignore`), só na máquina: nunca `git add -f`.
+    `[docs] Add|Update <assuntos>`. (2026-12-26) Notas do vault e desenhos **não entram
+    no git**, nem as ferramentas deles (tudo em `local/`): nunca `git add -f`.
     (2026-11-06) A `master` só recebe PR (ruleset `Master Rules`).
   - `[ai-workspace] `: `CLAUDE.md`, `.claude/`, o resto de `ai/`, CI do workspace. Regras normais.
   - Sem tag: código do app, Makefile, CI do app.
@@ -186,13 +183,11 @@ Plano e regras completas no vault: `3 Plano/Roadmap`, `Workspace de IA/Tarefas n
 | Comando | Para |
 |---|---|
 | `make dev` / `make check` | Vite :5173 / tsc, build (+ ruff, mypy, pytest com o servidor) |
-| `ai/np status` | branch, escopo, mudanças, data do Estado, marcas pendentes no Obsidian |
+| `ai/np status` | branch, escopo, mudanças, data do Estado |
 | `ai/np contexto <área>` / `areas` | o que ler para uma área / o vocabulário |
-| `ai/np obsidian [-q]` / `duvidas [pág]` | sincronia vault ↔ `ai/obsidian/` / marcas `[!duvida]` `[fix]` `[coment]` |
-| `ai/np diagrama <spec> [--png]` | YAML → draw.io (`ai/tools/diagrama.py`, nó `banco` para BD) |
 | `ai/np lint` / `test` | regras do workspace (W01–W25) / testes das ferramentas |
 
-Ambiente: Arch Linux, Python 3.14 + uv, Node 22, Docker, `drawio` CLI, poppler (`pdftotext`).
+Ambiente: Arch Linux, Python 3.14 + uv, Node 22, Docker, poppler (`pdftotext`).
 Hooks do Claude Code em `.claude/settings.json`; do git em `ai/tools/githooks/` (`ai/tools/instalar.sh`).
 
 ## Skills
@@ -200,14 +195,8 @@ Hooks do Claude Code em `.claude/settings.json`; do git em `ai/tools/githooks/` 
 | Skill | Para |
 |---|---|
 | `/tarefa <o quê>` | funcionalidade nova: branch + escopo + contexto da área + passos pequenos conferidos |
-| `/aprender <conceito>` | conceito de sistemas do zero, ligado a onde aparece no projeto; exercício para o usuário |
-| `/nota <tema>` | páginas de arquitetura/decisão no Obsidian (regras de página) |
-| `/diagrama <nome>` | desenho draw.io a partir de YAML, embutido na nota |
-| `/duvida [pág]` | trata `[!duvida]`, `[duvidas]`, `[fix]`, `[coment]` nas notas |
-| `/destrinchar <conceito>` | acha o elo que falta, com perguntas |
 | `/commit` | commits atômicos no formato acima (sem push) |
 | `/escrita <arq>` | tira a cara de IA de README, PR e texto público |
-| `/lacunas` | conceitos da conversa que faltam no vault, numerados para escolher |
 
 Agente `leitor` (Sonnet): lê arquivo grande e devolve só o trecho, com linha/página.
 
@@ -222,13 +211,13 @@ CLAUDE.md          este arquivo (o Claude Code só o acha na raiz)
 ai/                todo o resto do workspace de IA:
   np               CLI (-> tools/np.py)
   kb/areas.yaml    vocabulário de áreas          kb/escopos/  um escopo por branch
-  kb/libs/         cards de API das libs         kb/diagramas/ YAML dos desenhos (fora do git)
-  obsidian/        cópia do vault "Note Project/" (sincronizada; fora do git) + obsidian.yaml
-  tools/           np, obsidian_sync, hooks_contexto, diagrama, commit_msg, estilo (+ test_*)
-  build/           gerado (estado dos hooks, png de diagrama), fora do git
+  kb/libs/         cards de API das libs
+  tools/           np.py, hooks_contexto.py, commit_msg.py, estilo.py (+ test_*)
+  build/           gerado (estado dos hooks), fora do git
+local/             só desta máquina, fora do git: vault, desenhos, skills e ferramentas de notas
 ```
 
-## Estado (2026-12-12)
+## Estado (2026-12-26)
 
 - Mergeados até o PR #148 (2026-11-05); lista antiga até o PR #116: M0, #46, #62, #64, #65, #69, #16, #80, #82, #74, #73, #98, #100,
   #75 (PRs #103, #104), #76 (#105, #106), #56 (#110), #107 (#111), #108 (#112), #109 (#113),
@@ -301,6 +290,7 @@ ai/                todo o resto do workspace de IA:
   `decorations/replace.ts` fora do git).
 - Serviços (2026-11-01): `chimchar` (front), `ichiro` (notas), `lonzo` (IA). Tabela, rotas `/notes`
   e `notes.localhost` ficam (são o domínio, não o serviço).
+- Notas fora do git (2026-12-26): branch `workspace/stop-tracking-the-vault-and-the-diagrams`: vault, desenhos, sync e skills de notas ficam só na máquina, em `local/` (guia no `CLAUDE.local.md`).
 
 ## O que fazer a seguir
 
