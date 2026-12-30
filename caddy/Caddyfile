@@ -7,6 +7,11 @@
     }
 }
 
+files.localhost {
+    tls internal
+    reverse_proxy seaweedfs:8333
+}
+
 # *.localhost resolves to 127.0.0.1 without /etc/hosts
 notes.localhost {
     # Certificate from Caddy's own local CA (kept in the caddy_data volume)
