@@ -15,6 +15,7 @@ services:
             - ichiro
             - lonzo
             - nujabes
+            - seaweedfs
 
     chimchar:
         build:
@@ -81,7 +82,21 @@ services:
             - ./postgres/init:/docker-entrypoint-initdb.d
 
 
+    seaweedfs:
+        image: chrislusf/seaweedfs:4.51
+        command:
+            - server
+            - -dir=/data
+            - -s3
+            - -s3.allowedOrigins=https://notes.localhost
+        environment:
+            - AWS_ACCESS_KEY_ID=${S3_ACCESS_KEY}
+            - AWS_SECRET_ACCESS_KEY=${S3_SECRET_KEY}
+        volumes:
+            - files:/data
+
 volumes:
     db:
     caddy_data:
     caddy_config:
+    files:

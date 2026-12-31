@@ -7,6 +7,11 @@
     }
 }
 
+files.localhost {
+    tls internal
+    reverse_proxy seaweedfs:8333
+}
+
 # *.localhost resolves to 127.0.0.1 without /etc/hosts
 notes.localhost {
     # Certificate from Caddy's own local CA (kept in the caddy_data volume)
@@ -14,23 +19,23 @@ notes.localhost {
 
     # Each API prefix goes to its own service, which sees no /api:
     # /api/notes -> ichiro:8000/notes, /api/chat -> lonzo:8000/chat
-    @nujabes path /api/auth /api/auth/*
-    handle @nujabes {
+    @auth_path path /api/auth /api/auth/*
+    handle @auth_path {
         uri strip_prefix /api
         reverse_proxy nujabes:8000
     }
 
     # Notes and chat only with a session: nujabes answers 401 (sent back
     # as is) or 200 with X-User-Id, which goes on to the service
-    @ichiro path /api/notes /api/notes/*
-    handle @ichiro {
+    @notes_path path /api/notes /api/notes/*
+    handle @notes_path {
         import logged_in
         uri strip_prefix /api
         reverse_proxy ichiro:8000
     }
 
-    @lonzo path /api/chat /api/chat/*
-    handle @lonzo {
+    @chat_path path /api/chat /api/chat/*
+    handle @chat_path {
         import logged_in
         uri strip_prefix /api
         reverse_proxy lonzo:8000
