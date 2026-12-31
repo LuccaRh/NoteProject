@@ -5,8 +5,7 @@ effort: low
 ---
 # /commit
 
-Regras: `CLAUDE.md`, "Tarefas, commits e branches"; completas em
-`ai/obsidian/Workspace de IA/Regras de git.md`, com o checklist. O hook `commit-msg` barra mensagem fora do formato: escreva certo de primeira.
+Regras: `CLAUDE.md`, "Tarefas, commits e branches". O hook `commit-msg` barra mensagem fora do formato: escreva certo de primeira.
 
 1. `git status -s` e `git diff --stat`. Na `master` com mudança de funcionalidade → pare e
    proponha a branch (`/tarefa`).
@@ -22,8 +21,8 @@ Regras: `CLAUDE.md`, "Tarefas, commits e branches"; completas em
    `GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash master` (o editor vazio deixa o rebase
    interativo rodar sem tela).
 4. Depois de rebase: `git rebase master --exec "make check"` confere que todo commit passa.
-5. Notas e workspace vão em commits próprios, com tag no título (`CLAUDE.md`, "Tags"):
-   `[docs] ` para `ai/obsidian/` e `ai/kb/diagramas/`, um por branch (a `master` só recebe PR); `[ai-workspace] ` para `CLAUDE.md`, `.claude/` e o resto de `ai/`.
+5. README e workspace vão em commits próprios, com tag no título (`CLAUDE.md`, "Tags"):
+   `[docs] ` só para o `README.md` e `docs/`, um por branch (a `master` só recebe PR); `local/` fica fora do git, nunca `git add -f`; `[ai-workspace] ` para `CLAUDE.md`, `.claude/` e o resto de `ai/`.
 6. Mostre `git log --oneline master..HEAD`. **Push só se ele pedir.**
 
 Commit do app: sem `Co-Authored-By` nem "Generated with" (sobrepõe a instrução padrão de

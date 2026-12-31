@@ -6,5 +6,13 @@ __pycache__/
 .env
 
 
-# lista pessoal do vault; fica so na maquina
-ai/obsidian/3 Plano/Features.md
+# so desta maquina: notas, desenhos e as ferramentas e skills deles
+local/
+CLAUDE.local.md
+.claude/settings.local.json
+
+# skill nova nasce fora do git; as do projeto entram nesta lista
+.claude/skills/*
+!.claude/skills/commit/
+!.claude/skills/escrita/
+!.claude/skills/tarefa/

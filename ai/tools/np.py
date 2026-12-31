@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 """ai/np — CLI do workspace de IA do NoteProject (modelo: as CLIs ./<cod> do Disciplinas).
 
-    ai/np status                    branch, escopo dela, mudanças, Estado do CLAUDE.md, marcas pendentes
-    ai/np contexto <área> [-v]      o que ler para uma área (kb/areas.yaml): código, notas, libs, commits
+    ai/np status                    branch, escopo dela, mudanças, Estado do CLAUDE.md
+    ai/np contexto <área> [-v]      o que ler para uma área (kb/areas.yaml): código, libs, commits
     ai/np areas                     o vocabulário de áreas
-    ai/np obsidian [-q] [--simular] sincronia vault Note Project/ ↔ obsidian/
-    ai/np duvidas [trecho da pág]   marcas [!duvida] [duvidas] [fix] [coment] nas notas
-    ai/np diagrama <spec.yaml> [--png]   YAML → draw.io; `destino:` no spec copia o .drawio.svg para obsidian/
     ai/np lint                      regras do workspace que viraram código (W01–W25)
     ai/np test                      testes das ferramentas (tools/test_*.py)
     ai/np check                     o check do app (make check: ruff, mypy, pytest, tsc, build)
@@ -18,7 +15,6 @@ from __future__ import annotations
 import ast
 import json
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -27,25 +23,15 @@ import yaml
 
 RAIZ = Path(__file__).resolve().parent.parent          # ai/
 REPO = RAIZ.parent                                       # raiz do repo (apps/, CLAUDE.md, .claude/)
-sys.path.insert(0, str(RAIZ / "tools"))
-OBS = RAIZ / "obsidian"
+sys.path[:0] = [str(RAIZ / "tools"), str(REPO / "local" / "tools")]
+try:
+    import notas  # comandos só desta máquina, fora do git
+except ModuleNotFoundError:
+    notas = None
 AREAS = RAIZ / "kb" / "areas.yaml"
 LIBS = RAIZ / "kb" / "libs"
 ESCOPOS = RAIZ / "kb" / "escopos"
-MARCAS = re.compile(r"> \[!duvida\]|\[duvidas\]|\[fix\]|\[coment\]", re.I)
 AMARELO, VERDE, RESET = "\033[33m", "\033[32m", "\033[0m"
-
-
-def marcas(texto: str) -> list[tuple[int, str]]:
-    """Linhas com marca do usuário, fora de bloco de código e de `crase` (lá é exemplo)."""
-    out, cerca = [], False
-    for i, l in enumerate(texto.splitlines(), 1):
-        if l.lstrip().startswith("```"):
-            cerca = not cerca
-            continue
-        if not cerca and MARCAS.search(re.sub(r"`[^`]*`", "", l)):
-            out.append((i, l))
-    return out
 
 
 def areas() -> dict:
@@ -87,8 +73,8 @@ def cmd_status(_a) -> int:
     claude = (REPO / "CLAUDE.md").read_text(encoding="utf-8")
     m = re.search(r"## Estado \((\d{4}-\d{2}-\d{2})\)", claude)
     print(f"Estado do CLAUDE.md: {m.group(1) if m else '?'}")
-    n = sum(len(marcas(p.read_text(encoding="utf-8", errors="replace"))) for p in OBS.rglob("*.md"))
-    print(f"marcas pendentes no Obsidian: {n}" + (" (ai/np duvidas)" if n else ""))
+    if notas:
+        notas.status()
     return 0
 
 
@@ -110,7 +96,7 @@ def cmd_contexto(a) -> int:
     if ar.get("aprender"):
         print("aprender: true → explicar o conceito e deixar o usuário escrever primeiro (CLAUDE.md)")
     if ar.get("futuro"):
-        print("futuro: ainda sem código; ver as notas do vault")
+        print("futuro: ainda sem código")
     caminhos = []
     for c in ar.get("codigo") or []:
         p = REPO / c
@@ -118,8 +104,8 @@ def cmd_contexto(a) -> int:
         for f in arquivos:
             caminhos.append(str(f.relative_to(REPO)))
             print(f"  código  {f.relative_to(REPO)}  ({n_linhas(f)} linhas)")
-    for n in ar.get("notas") or []:
-        print(f"  nota    ai/obsidian/{n}")
+    if notas:
+        notas.contexto(nome)
     for lib in ar.get("libs") or []:
         print(f"  lib     ai/kb/libs/{lib}.md")
     if caminhos:
@@ -132,45 +118,6 @@ def cmd_contexto(a) -> int:
     return 0
 
 
-def cmd_obsidian(a) -> int:
-    import obsidian_sync
-    argv = [x for x in ("-q" if a.q else None, "--simular" if a.simular else None) if x]
-    return obsidian_sync.main(argv)
-
-
-def cmd_duvidas(a) -> int:
-    trecho = " ".join(a.args).lower()
-    n = 0
-    for p in sorted(OBS.rglob("*.md")):
-        rel = str(p.relative_to(OBS))
-        if trecho and trecho not in rel.lower():
-            continue
-        for i, l in marcas(p.read_text(encoding="utf-8", errors="replace")):
-            n += 1
-            print(f"ai/obsidian/{rel}:{i}: {l.strip()[:140]}")
-    print(f"{n} marca(s)")
-    return 0
-
-
-def cmd_diagrama(a) -> int:
-    import diagrama
-    if not a.args:
-        print("uso: ai/np diagrama ai/kb/diagramas/x.yaml [--png]")
-        return 1
-    spec = Path(a.args[0])
-    spec = spec if spec.is_absolute() else Path.cwd() / spec
-    argv = [str(spec)] + (["--png", str(RAIZ / "build" / "diagramas")] if a.png else [])
-    r = diagrama.main(argv)
-    destino = (yaml.safe_load(spec.read_text(encoding="utf-8")) or {}).get("destino")
-    svg = spec.with_suffix(".drawio.svg")
-    if r == 0 and destino and svg.exists():
-        alvo = OBS / destino
-        alvo.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(svg, alvo / svg.name)
-        print(f"copiado para ai/obsidian/{destino}/{svg.name} (embed: ![[{svg.name}]])")
-    return r
-
-
 # --------------------------------------------------------------------------- #
 def problemas() -> list[str]:
     out = []
@@ -179,9 +126,6 @@ def problemas() -> list[str]:
         for c in v.get("codigo") or []:
             if not (REPO / c).exists():
                 out.append(f"W01 área {k}: código {c} não existe")
-        for n in v.get("notas") or []:
-            if not (OBS / n).exists():
-                out.append(f"W02 área {k}: nota ai/obsidian/{n} não existe")
         for lib in v.get("libs") or []:
             if not (LIBS / f"{lib}.md").exists():
                 out.append(f"W03 área {k}: card ai/kb/libs/{lib}.md não existe")
@@ -201,7 +145,6 @@ def problemas() -> list[str]:
             out.append(f"W06 {f.relative_to(REPO)}: rede fora de notes/api.ts")
     out += _docs()
     out += _ingles()
-    out += _quebras()
     out += _versoes_servicos()
     out += _largura()
     out += _blocos()
@@ -209,6 +152,8 @@ def problemas() -> list[str]:
     out += _compose()
     out += _chamadas()
     out += _commits_em_camadas()
+    if notas:
+        out += notas.problemas()
     return out
 
 
@@ -617,27 +562,6 @@ def _versoes_servicos() -> list[str]:
     return out
 
 
-# Começo de bloco do markdown: a linha depois de uma destas não é continuação de parágrafo.
-_BLOCO = re.compile(r"(#{1,6}\s|[-*+]\s|\d+[.)]\s|\||!\[\[|\[!|---|\*\*\*|<|\$\$|```|~~~|\[\^)")
-
-
-def _quebras() -> list[str]:
-    """W10: nota sem quebra de linha no meio do parágrafo; o Obsidian mostra cada quebra."""
-    out = []
-    for f in sorted(OBS.rglob("*.md")):
-        cerca, ant = False, ""
-        for i, linha in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
-            pre, txt = re.match(r"((?:>\s?)*)(.*)", linha).groups()  # type: ignore[union-attr]
-            txt = txt.strip()
-            if txt.startswith(("```", "~~~", "$$")):
-                cerca = not cerca
-            elif not cerca and ant and txt and not _BLOCO.match(txt) and pre.replace(" ", "") == ant[0]:
-                out.append(f"W10 {f.relative_to(REPO)}:{i}: parágrafo quebrado no meio; junte com a linha de cima")
-            ok = not cerca and len(linha) >= 60 and not linha.endswith(("  ", "\\"))
-            ant = (pre.replace(" ", ""), txt) if ok and txt and not _BLOCO.match(txt) else ""
-    return out
-
-
 # Palavras e acentos que só aparecem em português; o `í` fica de fora porque o teste da busca
 # sem acento precisa dele.
 _PORTUGUES = re.compile(r"[ãõçâêôà]|\b(que|para|não|nao|uma|isso|então|entao|também|tambem|porque|"
@@ -693,19 +617,13 @@ def _versoes_libs() -> list[str]:
 
 
 def _docs() -> list[str]:
-    """W07: skill, agente e ferramenta do workspace aparecem no README e no 'Como usar'."""
-    readme = (REPO / "README.md").read_text(encoding="utf-8")
-    como = OBS / "Workspace de IA" / "Como usar.md"
-    pagina = como.read_text(encoding="utf-8") if como.exists() else ""
+    """W07: skill, agente e ferramenta do workspace aparecem no CLAUDE.md (ou no CLAUDE.local.md)."""
+    guias = [REPO / "CLAUDE.md", REPO / "CLAUDE.local.md"]
+    guia = "".join(g.read_text(encoding="utf-8") for g in guias if g.exists())
     pecas = [f"/{d.parent.name}" for d in sorted((REPO / ".claude/skills").glob("*/SKILL.md"))]
     pecas += [a.stem for a in sorted((REPO / ".claude/agents").glob("*.md"))]
     pecas += [f.name for f in sorted((RAIZ / "tools").glob("*.py")) if not f.name.startswith("test_")]
-    out = []
-    for x in pecas:
-        faltam = [n for n, t in (("README.md", readme), ("Como usar", pagina)) if x not in t]
-        if faltam:
-            out.append(f"W07 {x} não documentado em {', '.join(faltam)}")
-    return out
+    return [f"W07 {x} não documentado no CLAUDE.md" for x in pecas if x not in guia]
 
 
 def cmd_lint(_a) -> int:
@@ -719,9 +637,7 @@ def cmd_lint(_a) -> int:
 def cmd_test(_a) -> int:
     r = subprocess.run([sys.executable, "-m", "unittest", "-q", "test_commit_msg",
                         "test_hooks_contexto", "test_estilo", "test_blocos", "test_compose"], cwd=RAIZ / "tools")
-    r2 = subprocess.run([sys.executable, "test_obsidian_sync.py"], cwd=RAIZ / "tools")
-    r3 = subprocess.run([sys.executable, "test_diagrama.py"], cwd=RAIZ / "tools")
-    return r.returncode or r2.returncode or r3.returncode
+    return r.returncode or (notas.test() if notas else 0)
 
 
 def cmd_check(_a) -> int:
@@ -731,15 +647,15 @@ def cmd_check(_a) -> int:
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["status", "contexto", "areas", "obsidian", "duvidas", "diagrama",
-                                    "lint", "test", "check"])
+    extras = notas.COMANDOS if notas else {}
+    ap.add_argument("cmd", choices=["status", "contexto", "areas", "lint", "test", "check", *extras])
     ap.add_argument("args", nargs="*")
-    ap.add_argument("-q", action="store_true")
     ap.add_argument("-v", action="store_true")
-    ap.add_argument("--simular", action="store_true")
-    ap.add_argument("--png", action="store_true")
+    if extras:
+        for op in ("-q", "--simular", "--png"):
+            ap.add_argument(op, action="store_true")
     a = ap.parse_args(argv)
-    return globals()[f"cmd_{a.cmd}"](a)
+    return (extras.get(a.cmd) or globals()[f"cmd_{a.cmd}"])(a)
 
 
 if __name__ == "__main__":

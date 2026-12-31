@@ -1,1 +1,0 @@
-../ai/obsidian/Workspace de IA/Regras de resposta.md
